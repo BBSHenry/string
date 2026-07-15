@@ -6,14 +6,18 @@ namespace Henry{
     class string{
         private:
             char* text;
-            int size;
+            int size_;
             
         public:
             static const size_t npos = -1;
+			
+			size_t size()const noexcept{
+				return (size_t)size_;
+			}
             
             string(){
                 text = nullptr;
-                size = 0;
+                size_ = 0;
             }
         
             string(const char* s):string(s, strlen(s)){
@@ -24,12 +28,15 @@ namespace Henry{
                 for(int i = 0; i < n; i++){
                     text[i] = s[i];
                 }
-                size = n;
-                text[size] = '\0';
+                size_ = n;
+                text[size_] = '\0';
             }
+			
+			string(const string& other):string(other.text, other.size_){
+			}
             
             size_t find(char c, size_t pos = 0) const noexcept{
-                for(int i = pos; i < size; i++){
+                for(int i = pos; i < size_; i++){
                     if(text[i] == c)
                         return i;
                 }

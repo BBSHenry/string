@@ -32,9 +32,20 @@ namespace Henry{
                 text[size_] = '\0';
             }
 			
-			string(const string& other):string(other.text, other.size_){
+			string(const string& str):string(str, 0){
 			}
             
+			string(const string& str, size_t pos, size_t len = npos){
+				if(len > str.size_ - pos)
+					size_ = str.size_ - pos;
+				else
+					size_ = len;
+				text = (char*)malloc(size_ + 1);
+				for(int i = 0; i < size_; i++)
+					text[i] = str.text[pos + i];
+				text[size_] = '\0';
+			}
+			
             size_t find(char c, size_t pos = 0) const noexcept{
                 for(int i = pos; i < size_; i++){
                     if(text[i] == c)
@@ -43,6 +54,10 @@ namespace Henry{
                 return npos;
             }
             
+			const char* c_str() const noexcept{
+				return text;
+			}
+			
             ~string(){
                 free(text);
             }
@@ -51,10 +66,6 @@ namespace Henry{
 
 int main(){
     Henry::string a("wwweabc");
-    size_t i = a.find('f');
-    if(i == Henry::string::npos){
-        std::cout << "not found";
-    }
-    else
-	    std::cout << i;
+    Henry::string b(a, 2);
+    std::cout << b.c_str();
 }

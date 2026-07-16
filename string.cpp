@@ -20,8 +20,7 @@ namespace Henry{
                 size_ = 0;
             }
         
-            string(const char* s):string(s, strlen(s)){
-            }
+            string(const char* s):string(s, strlen(s)){}
             
             string(const char* s, size_t n){
                 text = (char*)malloc(n + 1);
@@ -32,8 +31,7 @@ namespace Henry{
                 text[size_] = '\0';
             }
 			
-			string(const string& str):string(str, 0){
-			}
+			string(const string& str):string(str, 0){}
             
 			string(const string& str, size_t pos, size_t len = npos){
 				if(len > str.size_ - pos)
@@ -44,6 +42,30 @@ namespace Henry{
 				for(int i = 0; i < size_; i++)
 					text[i] = str.text[pos + i];
 				text[size_] = '\0';
+			}
+			
+			string(size_t n, char c){
+				text = (char*)malloc(n + 1);
+				size_ = n;
+				for(int i = 0; i < n; i++){
+					text[i] = c;
+				}
+				text[size_] = '\0';
+			}
+			
+			size_t find(const string& str, size_t pos = 0){
+                return find(str.text, pos, str.size_);
+            }
+			
+			size_t find(const char*s, size_t pos = 0){
+                return find(s, pos, strlen(s));
+            }
+			
+			size_t find(const char*s, size_t pos, size_t n)const{
+				for(size_t i = pos; (long long)i < (long long)(size_ - n + 1); i++)
+					if(memcmp(text + i, s, n) == 0)
+						return i;
+				return npos;
 			}
 			
             size_t find(char c, size_t pos = 0) const noexcept{
@@ -65,7 +87,6 @@ namespace Henry{
 }
 
 int main(){
-    Henry::string a("wwweabc");
-    Henry::string b(a, 2);
-    std::cout << b.c_str();
+    Henry::string a("wea");
+    std::cout << a.find("a", 2, 2);
 }

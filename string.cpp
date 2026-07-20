@@ -62,10 +62,11 @@ namespace Henry{
             }
 			
 			size_t find(const char*s, size_t pos, size_t n)const{
-				for(size_t i = pos; (long long)i < (long long)(size_ - n + 1); i++)
+				if(size_ - pos < n)
+					return npos;
+				for(size_t i = pos; i < size_ - n + 1; i++)
 					if(memcmp(text + i, s, n) == 0)
 						return i;
-				return npos;
 			}
 			
             size_t find(char c, size_t pos = 0) const noexcept{
@@ -75,18 +76,68 @@ namespace Henry{
                 }
                 return npos;
             }
-            
+			
+			size_t rfind(const char* s, size_t pos, size_t n){
+				int startPos = pos;
+				if(size_ - pos < n)
+					startPos = size_ - n;
+				for(int i = startPos; i >= 0; i--)
+                    if(memcmp(text + i, s, n) == 0)
+                        return i;
+                return npos;					
+			}
+			
 			const char* c_str() const noexcept{
 				return text;
 			}
 			
+			string substr(size_t pos = 0, size_t len = npos)const{
+				string res;
+				if(pos == size_)
+					return res;
+				res.size_ = len;
+				if(size_ - pos < len)
+					res.size_ = size_ - pos;
+				res.text = (char*)malloc(res.size_ + 1);
+				for(int i = pos; i < pos + res.size_; i++)
+					res.text[i - pos] = text[i];
+				res.text[res.size_] = '\0';
+				return res;
+			}
+			
+			string& operator=(const string&str){
+				free(text);
+				text = (char*)malloc(str.size_);
+				for(int i = 0; i <= str.size_; i++)
+					text[i] = str.text[i];
+				size_ = str.size_;
+				return *this;
+			}
+			
+			
+			void swap(string& str){
+				string x = *this;
+				*this = str;
+				str = x;
+			}
+
             ~string(){
                 free(text);
             }
     };
+	
+	string operator+(const string&lhs, const string&rhs){
+		char* tempText = (char*)malloc(lhs.size() + rhs.size() + 1);
+		tempText = strcat(lhs.c_str(), rhs.c_str());
+        string res = (tempText);
+		return res;
+	}
 }
 
 int main(){
     Henry::string a("wea");
-    std::cout << a.find("a", 2, 2);
+    Henry::string b("hehe");
+    Henry::string c = a.substr(0,2);
+    int d = b.rfind("eh", 2, 2);
+    std::cout << d;
 }

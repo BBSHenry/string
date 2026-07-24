@@ -116,9 +116,12 @@ namespace Henry{
 			
 			
 			void swap(string& str){
-				string x = *this;
-				*this = str;
-				str = x;
+				char* cpyText = text;
+				int cpySize = size_;
+				text = str.text;
+				size_ = str.size_;
+				str.text = cpyText;
+				str.size_ = cpySize;
 			}
 
             ~string(){

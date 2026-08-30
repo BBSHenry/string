@@ -105,6 +105,18 @@ namespace Henry{
 				return res;
 			}
 			
+			string (size_t n, char c){
+			    text = (char*)malloc(n*sizeof(char)+1);
+                for(size_t i = 0; i < n; i++)
+                    text[i] = c;
+                size_ = n;
+                text[size_] = '\0';				
+			}
+			
+			size_t length() const noexcept{
+				return size_;
+			}
+			
 			string& operator=(const string&str){
 				free(text);
 				text = (char*)malloc(str.size_);
